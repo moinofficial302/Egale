@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#66001e">
-  <meta name="description" content="معین اور ثانیہ – رسم منگنی | 13 دسمبر 2026 | عائشہ نگر گارڈن">
-  <title>معین اور ثانیہ – رسم منگنی</title>
+  <meta name="description" content="Moin &amp; Saniya – Engagement Invitation | 13 December 2026 | Ayesha Nagar Garden">
+  <title>Moin &amp; Saniya – Engagement Invitation</title>
 
   <!-- PWA Manifest -->
   <link rel="manifest" href="manifest.json">
@@ -13,21 +13,30 @@
   <link rel="apple-touch-icon" href="../shared/icons/icon-192x192.png">
 
   <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&family=Noto+Nastaliq+Urdu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&family=Noto+Nastaliq+Urdu:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Main Stylesheet (includes door/envelope animations) -->
   <link rel="stylesheet" href="../shared/css/style-b-e.css?v=20261130">
+
+  <!-- Urdu card styles (only for the new Urdu boxes) -->
   <style>
-    /* Urdu: Nastaliq font; no letter-spacing or uppercase (they break Urdu letter joining) */
-    *,*::before,*::after{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic',serif!important;letter-spacing:0!important;text-transform:none!important}
-    html{line-height:2}
-    .hero-name span,.names-person,.section-title,.congrats-title,.date-text,.venue-name,.footer-msg,.footer-names,.countdown-label,.scratch-title,.you-invited,.env-label,.tl-title{line-height:1.9!important}
-    .hero-name span{font-size:clamp(34px,11vw,54px)!important}
-    .u-date{font-size:1.05em;line-height:2.2;margin:6px 0}
-    .u-label{margin-top:18px;font-size:.8em;opacity:.75;line-height:2}
-    .u-val{font-size:1.05em;line-height:2.1}
-    .u-call{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
-    .u-call bdi{font-family:'Montserrat',Arial,sans-serif!important;letter-spacing:.04em!important}
+    .ur{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic',serif;line-height:2.4;text-align:center;letter-spacing:0}
+    .ur-venue{font-size:21px;margin-top:6px}
+    .ur-title{font-size:34px;line-height:1.9}
+    .ur-card{text-align:center}
+    .ur-card + .ur-card{margin-top:18px}
+    .ur-name{font-size:27px;line-height:2.1}
+    .ur-rel{font-size:17px;opacity:.7;line-height:1.8}
+    .ur-par{font-size:21px}
+    .ur-with{font-size:23px;margin:8px 0}
+    .ur-line{font-size:24px;margin-top:24px}
+    .ur-date{font-size:20px}
+    .ur-h{font-size:17px;opacity:.7;margin-top:22px;line-height:2}
+    .ur-txt{font-size:21px}
+    .ur-sep{border:0;border-top:1px solid rgba(128,128,128,.35);margin:24px auto 0;width:60%}
+    .ur-call{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;margin-top:12px;border:1px solid rgba(128,128,128,.5);border-radius:999px;color:inherit;text-decoration:none;font-size:20px;line-height:2}
+    .ur-call bdi{font-family:'Montserrat',Arial,sans-serif;font-size:16px;letter-spacing:.06em}
+    .ur-close{font-size:20px;margin-top:6px;line-height:2.3}
   </style>
   
   
@@ -45,21 +54,21 @@
        "wedding-music.mp3" (exact name) for this to work.
   ═══════════════════════════════════════ -->
   <audio id="bg-music" src="../shared/audio/wedding-music.mp3" loop preload="none"></audio>
-  <button id="music-toggle" class="music-toggle" onclick="toggleMusic()" aria-label="موسیقی آن / آف">
+  <button id="music-toggle" class="music-toggle" onclick="toggleMusic()" aria-label="Toggle background music">
     🔊
   </button>
 
   <!-- ══════════════════════════════════════
        TOAST NOTIFICATION
   ═══════════════════════════════════════ -->
-  <div class="toast" id="toast">✓ پیغام بھیج دیا گیا!</div>
+  <div class="toast" id="toast">✓ Message sent!</div>
 
   <!-- ══════════════════════════════════════
        INSTALL APP BUTTON (shown when browser
        reports the site is installable)
   ═══════════════════════════════════════ -->
   <button id="install-btn" class="install-btn" onclick="installApp()">
-    📲 ایپ انسٹال کریں
+    📲 Install App
   </button>
 
   <!-- ══════════════════════════════════════
@@ -68,9 +77,9 @@
   <div id="congrats-overlay">
     <div class="congrats-card">
       <span class="congrats-emoji">🎉</span>
-      <div class="congrats-title">مبارک ہو!</div>
-      <p class="congrats-sub">ہم آپ کو اپنی رسم منگنی میں دل کی گہرائیوں سے مدعو کرتے ہیں۔ ہم آپ کی شرکت کے منتظر ہیں!</p>
-      <button class="congrats-close" onclick="closeCongratsOverlay()">دعوت نامہ دیکھیں ♥</button>
+      <div class="congrats-title">Congratulations!</div>
+      <p class="congrats-sub">You're warmly invited to our engagement ceremony. We can't wait to celebrate with you!</p>
+      <button class="congrats-close" onclick="closeCongratsOverlay()">View Invitation ♥</button>
     </div>
   </div>
 
@@ -87,16 +96,16 @@
     <div class="star-accent"></div>
     <div class="envelope-inner">
       <div class="env-card">
-        <span class="env-label">دعوت نامہ رسم منگنی</span>
+        <span class="env-label">Engagement Invitation</span>
         <div class="tap-btn">
           <span class="tap-gem tap-gem-n"></span>
           <span class="tap-gem tap-gem-e"></span>
           <span class="tap-gem tap-gem-s"></span>
           <span class="tap-gem tap-gem-w"></span>
-          <span class="w-letter">م</span>
-          <span class="tap-text-small">ٹیپ کریں</span>
+          <span class="w-letter">E</span>
+          <span class="tap-text-small">TAP TO OPEN</span>
         </div>
-        <p class="tap-text"><span>کھولنے کے لیے ٹیپ کریں</span></p>
+        <p class="tap-text"><span>TAP TO OPEN</span></p>
       </div>
     </div>
   </div>
@@ -110,38 +119,38 @@
     <div class="hero">
 
       
-      <img src="../shared/images/hero7.jpg" alt="معین اور ثانیہ" class="hero-img">
+      <img src="../shared/images/hero7.jpg" alt="Moin &amp; Saniya" class="hero-img">
       <div class="hero-sparkle"></div>
 
       
       <div class="hero-overlay">
-        <p class="hero-badge" id="hero-badge">رسم منگنی</p>
+        <p class="hero-badge" id="hero-badge">We're getting engaged</p>
         <div class="hero-name">
-          <span id="hero-groom-name">معین</span>
+          <span id="hero-groom-name">Moin</span>
           <span class="hero-amp">&amp;</span>
-          <span id="hero-bride-name">ثانیہ</span>
+          <span id="hero-bride-name">Saniya</span>
         </div>
         <div class="hero-heart">♥</div>
       </div>
     </div>
 
     <!-- SCROLL HINT -->
-    <div class="scroll-hint">نیچے دیکھیں</div>
+    <div class="scroll-hint">Scroll to explore</div>
 
     <!-- NAMES SECTION -->
-    <div class="names-section reveal-on-scroll" dir="rtl">
+    <div class="names-section reveal-on-scroll">
       <div class="names-ornament">✦ ── ✦ ── ✦</div>
       <div class="names-couple-block">
         <div class="names-side">
-          <div class="names-person" id="names-groom-name">معین خان</div>
-          <div class="names-role">بن</div>
-          <div class="names-father" id="names-groom-parent">جاوید خان انور خان منیار</div>
+          <div class="names-person" id="names-groom-name">Moin Khan</div>
+          <div class="names-role">Groom</div>
+          <div class="names-father" id="names-groom-parent">Son of Javid Khan Anwar Khan Maniyar</div>
         </div>
-        <div class="names-ampersand">ہمراہ</div>
+        <div class="names-ampersand">&amp;</div>
         <div class="names-side">
-          <div class="names-person" id="names-bride-name">ثانیہ بانو</div>
-          <div class="names-role">بنت</div>
-          <div class="names-father" id="names-bride-parent">شیخ سلیم</div>
+          <div class="names-person" id="names-bride-name">Saniya Bano</div>
+          <div class="names-role">Bride</div>
+          <div class="names-father" id="names-bride-parent">Daughter of Shaikh Saleem</div>
         </div>
       </div>
       <div class="names-ornament">✦ ── ✦ ── ✦</div>
@@ -149,39 +158,39 @@
 
     <!-- SCRATCH CARD -->
     <div class="scratch-section">
-      <div class="scratch-title">کھرچ کر دیکھیں</div>
+      <div class="scratch-title">Scratch to Reveal</div>
       <div class="divider"><span>♥</span></div>
       <div class="scratch-wrapper">
         <div class="scratch-revealed" id="scratch-revealed">
-          <p class="you-invited">آپ مدعو ہیں!</p>
-          <p class="date-text" id="scratch-date-text">13 دسمبر 2026</p>
-          <p class="date-sub" id="scratch-date-sub">4 رجب المرجب 1448 ہجری بروز اتوار<br>بعد نماز عصر</p>
+          <p class="you-invited">You're Invited!</p>
+          <p class="date-text" id="scratch-date-text">13 December 2026</p>
+          <p class="date-sub" id="scratch-date-sub">Sunday · After Asr prayer · Ayesha Nagar Garden</p>
         </div>
         <canvas id="scratch-canvas"></canvas>
       </div>
-      <p class="scratch-hint">اوپر کارڈ کو کھرچیں ✦</p>
+      <p class="scratch-hint">Scratch the card above ✦</p>
     </div>
 
     <!-- COUNTDOWN -->
     <div class="countdown-section reveal-on-scroll">
-      <div class="countdown-label">رسم منگنی میں باقی وقت</div>
+      <div class="countdown-label">Counting Down to Our Engagement</div>
       <div class="divider countdown-divider"><span>♥</span></div>
-      <div class="countdown-grid" dir="rtl">
+      <div class="countdown-grid">
         <div class="count-item">
           <span class="count-num" id="cd-days">00</span>
-          <span class="count-unit">دن</span>
+          <span class="count-unit">Days</span>
         </div>
         <div class="count-item">
           <span class="count-num" id="cd-hours">00</span>
-          <span class="count-unit">گھنٹے</span>
+          <span class="count-unit">Hours</span>
         </div>
         <div class="count-item">
           <span class="count-num" id="cd-mins">00</span>
-          <span class="count-unit">منٹ</span>
+          <span class="count-unit">Mins</span>
         </div>
         <div class="count-item">
           <span class="count-num" id="cd-secs">00</span>
-          <span class="count-unit">سیکنڈ</span>
+          <span class="count-unit">Secs</span>
         </div>
       </div>
     </div>
@@ -192,7 +201,7 @@
         <div class="slide active" id="slide-0">
 
           
-          <img src="../shared/images/photo1.jpg" alt="معین اور ثانیہ – تصویر 1">
+          <img src="../shared/images/photo1.jpg" alt="Moin &amp; Saniya photo 1">
 
           
           <div class="slide-overlay"></div>
@@ -200,7 +209,7 @@
         <div class="slide" id="slide-1">
 
           
-          <img src="../shared/images/photo2.jpg" alt="معین اور ثانیہ – تصویر 2">
+          <img src="../shared/images/photo2.jpg" alt="Moin &amp; Saniya photo 2">
           <div class="slide-overlay"></div>
         </div>
 
@@ -208,7 +217,7 @@
         <div class="slide" id="slide-2">
 
           
-          <img src="../shared/images/photo3.jpg" alt="معین اور ثانیہ – تصویر 3">
+          <img src="../shared/images/photo3.jpg" alt="Moin &amp; Saniya photo 3">
           <div class="slide-overlay"></div>
         </div>
 
@@ -216,7 +225,7 @@
         <div class="slide" id="slide-3">
 
           
-          <img src="../shared/images/photo4.jpg" alt="معین اور ثانیہ – تصویر 4">
+          <img src="../shared/images/photo4.jpg" alt="Moin &amp; Saniya photo 4">
           <div class="slide-overlay"></div>
         </div>
 
@@ -238,15 +247,16 @@
           <path d="M12 7v5l3 3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
-      <div class="section-title">پروگرام</div>
+      <div class="section-title">Program Timeline</div>
       <div class="divider"><span>♥</span></div>
-      <div class="card" dir="rtl">
+      <div class="card">
         <div id="timeline-list">
         <div class="timeline-item">
           <div class="tl-dot"></div>
           <div>
-            <div class="tl-title">رسم منگنی</div>
-            <div class="tl-time">13 دسمبر 2026، بعد نماز عصر</div>
+            <div class="tl-title">Engagement Ceremony (Rasm-e-Mangni)</div>
+            <div class="tl-time">Sunday, 13 December 2026 · After Asr prayer</div>
+            <div class="tl-time">4 Rajab al-Murajjab 1448 Hijri</div>
           </div>
         </div>
         </div>
@@ -255,11 +265,12 @@
 
     <!-- VENUE -->
     <div class="section reveal-on-scroll" style="padding-top:0">
-      <div class="section-title">مقام</div>
+      <div class="section-title">Venue</div>
       <div class="divider"><span>♥</span></div>
-      <div class="card" dir="rtl">
-        <div class="venue-name" id="venue-name">عائشہ نگر گارڈن</div>
-        <div class="venue-addr" id="venue-addr">رسم منگنی ان شاء اللہ، بعد نماز عصر</div>
+      <div class="card">
+        <div class="venue-name" id="venue-name">Ayesha Nagar Garden</div>
+        <div class="venue-addr" id="venue-addr">Sunday, 13 December 2026 · After Asr prayer</div>
+        <div class="ur ur-venue" lang="ur" dir="rtl">عائشہ نگر گارڈن</div>
 
         <div class="venue-map-wrap" style="display:none">
           <iframe
@@ -300,32 +311,59 @@
       </div>
     </div>
 
+    <!-- URDU INVITATION (Dawat-nama) -->
+    <div class="section reveal-on-scroll" style="padding-top:0">
+      <div class="section-title ur ur-title" lang="ur" dir="rtl">رسم منگنی</div>
+      <div class="divider"><span>♥</span></div>
+
+      <!-- Box 1: couple, date, time, venue -->
+      <div class="card ur ur-card" lang="ur" dir="rtl">
+        <p class="ur-name">معین خان</p>
+        <p class="ur-rel">بن</p>
+        <p class="ur-par">جاوید خان انور خان منیار</p>
+        <p class="ur-with">ہمراہ</p>
+        <p class="ur-name">ثانیہ بانو</p>
+        <p class="ur-rel">بنت</p>
+        <p class="ur-par">شیخ سلیم</p>
+        <p class="ur-line">رسم منگنی ان شاء اللہ</p>
+        <p class="ur-date">مورخہ 13 دسمبر 2026<br>4 رجب المرجب 1448 ہجری بروز اتوار<br>بعد نماز عصر</p>
+        <hr class="ur-sep">
+        <p class="ur-h">بمقام</p>
+        <p class="ur-txt">عائشہ نگر گارڈن</p>
+      </div>
+
+      <!-- Box 2: invitees and well-wishers -->
+      <div class="card ur ur-card" lang="ur" dir="rtl">
+        <p class="ur-h" style="margin-top:0">المدعوین</p>
+        <p class="ur-txt">سانور بی مرحوم انور خان</p>
+        <hr class="ur-sep">
+        <p class="ur-h">شرکت کے منتظر</p>
+        <p class="ur-txt">انیس خان الاف خان</p>
+        <hr class="ur-sep">
+        <p class="ur-h">چشم براہ</p>
+        <p class="ur-txt">سفیان خان جاوید خان<br>ایان خان جاوید خان</p>
+      </div>
+
+      <!-- Box 3: contact numbers (tap to call) and family welcome -->
+      <div class="card ur ur-card" lang="ur" dir="rtl">
+        <p class="ur-h" style="margin-top:0">رابطہ نمبر</p>
+        <a class="ur-call" href="tel:8149955786"><span>جاوید خان</span><bdi dir="ltr">8149955786</bdi></a>
+        <a class="ur-call" href="tel:9021958286"><span>معین خان</span><bdi dir="ltr">9021958286</bdi></a>
+        <hr class="ur-sep">
+        <p class="ur-close">انور خان منیار فیملی<br>آپ کا دل کی گہرائیوں سے استقبال کرتی ہے۔</p>
+      </div>
+    </div>
+
     <!-- WITH LOVE -->
     <div class="section reveal-on-scroll" style="padding-top:0">
-      <div class="section-title">دعوت نامہ</div>
+      <div class="section-title">With Love</div>
       <div class="divider"><span>♥</span></div>
-      <div class="card invite-card" dir="rtl">
+      <div class="card invite-card">
         <div class="invite-text" style="margin:0;padding:8px 0">
           <span class="wave-decor">〜 ♥ 〜</span>
-          <p id="invitation-text">رسم منگنی ان شاء اللہ</p>
-          <p class="u-date">مورخہ 13 دسمبر 2026<br>4 رجب المرجب 1448 ہجری بروز اتوار<br>بعد نماز عصر</p>
-
-          <div class="u-label">بمقام</div>
-          <div class="u-val">عائشہ نگر گارڈن</div>
-
-          <div class="u-label">المدعوین</div>
-          <div class="u-val">سانور بی مرحوم انور خان</div>
-
-          <div class="u-label">شرکت کے منتظر</div>
-          <div class="u-val">انیس خان الاف خان</div>
-
-          <div class="u-label">چشم براہ</div>
-          <div class="u-val">سفیان خان جاوید خان<br>ایان خان جاوید خان</div>
-
-          <div class="u-label">رابطہ نمبر</div>
-          <div class="u-val"><a class="u-call" href="tel:8149955786">جاوید خان : <bdi>8149955786</bdi></a></div>
-          <div class="u-val"><a class="u-call" href="tel:9021958286">معین خان : <bdi>9021958286</bdi></a></div>
-
+          <p id="invitation-text">With hearts full of love and joy, we warmly invite you to our engagement
+             ceremony on 13 December 2026. Your presence and blessings would mean the world
+             to us as we take the first step of this beautiful journey together.</p>
           <span class="wave-decor" style="margin-top:16px;margin-bottom:0">〜 ♥ 〜</span>
         </div>
       </div>
@@ -333,36 +371,36 @@
 
     <!-- SEND A MESSAGE -->
     <div class="section reveal-on-scroll" style="padding-top:0">
-      <div class="section-title">پیغام بھیجیں</div>
+      <div class="section-title">Send a Message</div>
       <div class="divider"><span>♥</span></div>
-      <div class="card" dir="rtl">
+      <div class="card">
         <div class="card-icon">✉️</div>
         <div class="form-group">
-          <label class="form-label">آپ کا نام</label>
-          <input type="text" class="form-input" id="msg-name" placeholder="اپنا پورا نام لکھیں">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" id="msg-name" placeholder="Your full name">
         </div>
         <div class="form-group">
-          <label class="form-label">کیا آپ تشریف لائیں گے؟</label>
+          <label class="form-label">Will you be attending?</label>
           <select class="form-select" id="msg-attend">
-            <option value="">منتخب کریں...</option>
-            <option value="yes">جی، ان شاء اللہ ضرور آؤں گا 🎉</option>
-            <option value="no">معذرت، حاضر نہیں ہو سکوں گا</option>
-            <option value="maybe">ابھی کچھ کہہ نہیں سکتا</option>
+            <option value="">Select...</option>
+            <option value="yes">Yes, I'll be there! 🎉</option>
+            <option value="no">Sorry, can't make it</option>
+            <option value="maybe">Maybe</option>
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">آپ کا پیغام</label>
-          <textarea class="form-textarea" id="msg-text" placeholder="اپنی دعائیں اور نیک خواہشات لکھیں..."></textarea>
+          <label class="form-label">Your Message</label>
+          <textarea class="form-textarea" id="msg-text" placeholder="Write your wishes..."></textarea>
         </div>
-        <button class="send-btn" onclick="sendMessage()">پیغام بھیجیں</button>
+        <button class="send-btn" onclick="sendMessage()">Send Message</button>
       </div>
     </div>
 
     <!-- FOOTER -->
     <div class="footer-section reveal-on-scroll">
       <span class="footer-wave">〜 ✦ ♥ ✦ 〜</span>
-      <div class="footer-msg" id="footer-message">انور خان منیار فیملی<br>آپ کا دل کی گہرائیوں سے استقبال کرتی ہے۔</div>
-      <div class="footer-names" id="footer-couple-names">معین اور ثانیہ</div>
+      <div class="footer-msg" id="footer-message">We can't wait to<br>celebrate with you!</div>
+      <div class="footer-names" id="footer-couple-names">Moin &amp; Saniya</div>
       <span class="footer-wave-bottom">〜 ✦ ♥ ✦ 〜</span>
     </div>
 
