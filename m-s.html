@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6dfe2">
+<title>Moin &amp; Saniya – Mangni ka Invitation</title>
+<meta name="description" content="Moin &amp; Saniya ki mangni mein aapko dil se dawat hai. Itwaar, 13 December 2026, Ayesha Nagar Garden.">
+<meta property="og:title" content="Moin &amp; Saniya ki Mangni, 13 December 2026">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Lato:wght@300;400;700&family=Noto+Nastaliq+Urdu:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fcf1f1; --blush:#f6dfe2; --petal:#efc2c9; --rose:#b84a62; --rose-dk:#8e2d46; --wine:#5a1a2b; --ink:#3f1d28; --line:#dba9b3;
+  --disp:'Bodoni Moda','Didot','Bodoni 72','Times New Roman',serif;
+  --sans:'Lato','Helvetica Neue',Arial,sans-serif;
+  --urdu:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Noto Naskh Arabic',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--blush);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:focus-visible{outline:2px solid var(--rose-dk);outline-offset:3px}
+.page{position:relative;max-width:460px;margin:0 auto;background:var(--paper);min-height:100svh;box-shadow:0 0 70px rgba(90,26,43,.14);overflow:hidden}
+.ico{width:1em;height:1em;display:block;color:var(--rose)}
+section{padding:56px 28px}
+
+/* divider: line, rose, line */
+.div{display:flex;align-items:center;gap:14px;max-width:240px;margin:0 auto}
+.div::before,.div::after{content:"";flex:1;height:1px;background:var(--line)}
+.div .ico{font-size:26px}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;padding:84px 28px 56px;background:radial-gradient(120% 70% at 50% 0%,#f9e3e6 0%,var(--paper) 70%)}
+.hero>*{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero .kick{animation-delay:.15s}.hero h1{animation:none}.hero .when{animation-delay:1.7s}.hero .div{animation-delay:1.9s}
+@keyframes settle{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kick{font-size:15px;letter-spacing:.16em;color:var(--rose);margin-bottom:22px}
+h1{font-family:var(--disp);font-style:italic;font-weight:400;color:var(--wine);line-height:1;font-size:clamp(60px,19vw,88px)}
+h1 span{display:block}
+h1 em{display:block;font-size:.42em;color:var(--rose);margin:.12em 0 .1em}
+.when{margin:30px 0 26px;font-size:18px;color:var(--ink)}
+.when small{display:block;font-size:15px;opacity:.75}
+
+/* ---------- Invite + families ---------- */
+.invite{text-align:center;padding-top:40px}
+.lead{font-family:var(--disp);font-style:italic;font-size:21px;line-height:1.6;color:var(--wine);max-width:28ch;margin:0 auto 34px}
+.fam{margin-top:18px}
+.fam b{display:block;font-family:var(--disp);font-weight:500;font-size:28px;color:var(--wine);line-height:1.3}
+.fam span{font-size:15px;opacity:.8}
+.fam+.amp{font-family:var(--disp);font-style:italic;font-size:30px;color:var(--rose);margin:14px 0 0}
+
+/* ---------- Facts ---------- */
+.facts{padding-top:8px}
+.facts h2,.contact h2,.ur-h2{font-family:var(--disp);font-style:italic;font-weight:400;font-size:34px;color:var(--wine);text-align:center;margin-bottom:22px}
+dl{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:18px 2px;border-bottom:1px solid var(--line)}
+dt{font-size:15px;color:var(--rose);font-weight:700}
+dd{font-size:17px}
+dd small{display:block;font-size:15px;opacity:.75}
+dd a{color:var(--wine);text-decoration:none;border-bottom:1px solid var(--petal);display:inline-block;margin:0 14px 2px 0}
+
+/* ---------- Countdown band ---------- */
+.band{background:var(--wine);color:var(--paper);text-align:center;padding:48px 20px}
+.band p{font-family:var(--disp);font-style:italic;font-size:22px;margin-bottom:22px}
+.cd{display:flex;justify-content:center}
+.cd div{padding:0 16px;border-left:1px solid rgba(252,241,241,.28);min-width:70px}
+.cd div:first-child{border-left:0}
+.cd b{display:block;font-family:var(--disp);font-weight:400;font-size:38px;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd span{font-size:14px;letter-spacing:.08em;opacity:.8}
+#today{display:none;font-family:var(--disp);font-style:italic;font-size:30px}
+
+/* ---------- Urdu card ---------- */
+.ur-wrap{padding-top:64px}
+.ur-h2{font-family:var(--urdu);font-style:normal;font-size:36px;line-height:1.9}
+.sheet{position:relative;border:1px solid var(--rose);padding:34px 18px 30px;text-align:center;font-family:var(--urdu);line-height:2.4;background:#fff8f8;box-shadow:inset 0 0 0 5px #fff8f8,inset 0 0 0 6px var(--petal)}
+.sheet .ico{position:absolute;font-size:30px;background:var(--paper);padding:2px}
+.sheet .c1{top:-16px;left:-16px}.sheet .c2{top:-16px;right:-16px}.sheet .c3{bottom:-16px;left:-16px}.sheet .c4{bottom:-16px;right:-16px}
+.u-name{font-size:27px;color:var(--wine);line-height:2.1}
+.u-rel{font-size:17px;color:var(--rose);line-height:1.8}
+.u-par{font-size:21px}
+.u-with{font-size:23px;color:var(--rose);margin:6px 0}
+.u-line{font-size:24px;color:var(--wine);margin-top:22px}
+.u-date{font-size:20px}
+.u-h{font-size:17px;color:var(--rose);margin-top:22px;line-height:2}
+.u-txt{font-size:21px}
+.u-sep{border:0;border-top:1px solid var(--line);width:55%;margin:22px auto 0}
+.u-close{font-size:20px;color:var(--wine);margin-top:22px;line-height:2.3}
+.sheet bdi{font-family:var(--sans);font-size:17px;letter-spacing:.04em}
+
+/* ---------- Contact ---------- */
+.contact{padding-top:8px;padding-bottom:44px}
+.call{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;margin-top:12px;border-radius:999px;background:var(--rose-dk);color:#fff;text-decoration:none;font-weight:700;font-size:16px;transition:background .25s}
+.call:hover,.call:active{background:var(--wine)}
+.call span{display:flex;align-items:center;gap:10px}
+.call svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.call bdi{font-weight:400;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:16px;padding:15px;border-radius:999px;cursor:pointer;background:transparent;color:var(--rose-dk);border:1px solid var(--rose-dk);margin-top:22px;transition:background .25s}
+.btn:hover{background:var(--blush)}
+.sheet a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rose)}
+
+/* ---------- Footer ---------- */
+footer{text-align:center;padding:12px 28px 64px}
+footer .sig{font-family:var(--disp);font-style:italic;font-size:40px;color:var(--wine);margin-top:26px;line-height:1.2}
+footer p{font-size:15px;opacity:.8}
+
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,24px);background:var(--wine);color:#fff;padding:11px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.4s;z-index:30;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* falling petals (one gentle moment on load) */
+.petal{position:fixed;top:-30px;width:14px;height:18px;border-radius:150% 0 150% 0;background:linear-gradient(135deg,#f3b6c0,#d9768a);opacity:.85;pointer-events:none;z-index:20;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),108vh,0) rotate(var(--rot));opacity:0}}
+
+/* ---------- Music button ---------- */
+.mus{position:fixed;bottom:18px;right:max(14px,calc(50% - 216px));width:46px;height:46px;border-radius:50%;border:0;background:var(--rose-dk);cursor:pointer;z-index:40;display:grid;place-items:center;box-shadow:0 6px 18px rgba(90,26,43,.35);transition:background .25s}
+.mus:hover{background:var(--wine)}
+.mus svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mus:not(.on) .w1,.mus:not(.on) .w2{display:none}
+.mus.on .x{display:none}
+.mus::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--rose);opacity:0;pointer-events:none;animation:ring2 2.4s ease-out infinite}
+.mus.on::after{display:none}
+@keyframes ring2{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.8);opacity:0}}
+
+/* ---------- Animations ---------- */
+.hero h1>*{animation:nameIn 1.5s cubic-bezier(.2,.7,.2,1) both}
+.hero h1>*:nth-child(1){animation-delay:.5s}.hero h1>*:nth-child(2){animation-delay:.95s}.hero h1>*:nth-child(3){animation-delay:1.25s}
+@keyframes nameIn{from{opacity:0;transform:translateY(36px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.hero .div .ico{animation:bloom 1.8s cubic-bezier(.2,.8,.2,1) 2s both,spin 48s linear 4s infinite}
+@keyframes bloom{from{opacity:0;transform:scale(.1) rotate(-160deg)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sheet .ico{animation:spin 60s linear infinite}
+.sheet .c2,.sheet .c3{animation-direction:reverse}
+footer .div .ico{animation:spin 48s linear infinite}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.row.rv{transform:translateX(-26px)}
+.cd.rv,.band>p.rv{transform:scale(.94)}
+.rv.in{opacity:1;transform:none}
+
+.pop{animation:pop .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
+
+.call{position:relative}
+.call::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--rose);opacity:0;pointer-events:none;animation:ring 2.8s ease-out 1.5s infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.65}70%,100%{transform:scale(1.07,1.45);opacity:0}}
+
+/* ---------- Card animations ---------- */
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes orbit{to{--a:360deg}}
+@keyframes float{50%{transform:translateY(-7px)}}
+.sheet{animation:float 7s ease-in-out infinite}
+.sheet::before{content:"";position:absolute;inset:-1px;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--a),transparent 0 70%,var(--rose) 86%,rgba(255,255,255,.9) 92%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:orbit 6s linear infinite}
+.band{position:relative;overflow:hidden;isolation:isolate}
+.band::before{content:"";position:absolute;top:-45%;left:-35%;width:95%;height:190%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(184,74,98,.5),transparent);filter:blur(12px);will-change:transform;animation:glide 18s ease-in-out infinite alternate}
+@keyframes glide{from{transform:translate3d(0,0,0)}to{transform:translate3d(115%,8%,0)}}
+.fam b{animation:glow 6s ease-in-out infinite}
+@keyframes glow{50%{color:var(--rose-dk)}}
+
+/* ---------- Text polish ---------- */
+body{text-wrap:pretty}
+h1,h2,.kick,.when,.fam span,.band>p,.u-line,.u-date,.u-close,footer p,dd{text-wrap:balance}
+.kick{padding-left:.16em}
+.cd span{display:block;padding-left:.08em}
+h1 span{padding-bottom:.05em}
+.when{line-height:1.6}
+.when small{margin-top:2px}
+.invite{padding-top:48px;padding-bottom:40px}
+.fam b{line-height:1.25}
+.fam span{display:block;max-width:24ch;margin:4px auto 0;line-height:1.55}
+.row{align-items:baseline}
+dt,dd{overflow-wrap:anywhere}
+dd{line-height:1.55}
+.sheet{line-height:2.15;padding:36px 16px 32px}
+.u-name{line-height:1.9}.u-rel{line-height:1.6}.u-par{line-height:2}
+.u-h{margin-top:20px;line-height:1.9}
+.u-line{margin-top:20px}
+.u-close{line-height:2.1}
+.ur-h2{margin-bottom:26px}
+footer{padding-bottom:92px}
+@media (max-width:370px){
+  section{padding-left:20px;padding-right:20px}
+  .row{grid-template-columns:80px 1fr;gap:8px}
+  .u-name{font-size:24px}.u-par,.u-txt{font-size:19px}
+  .cd div{padding:0 9px;min-width:58px}.cd b{font-size:32px}
+  .call{padding:14px 16px;font-size:15px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1!important;transform:none!important}
+  *{animation:none!important;transition:none!important}
+  .petal{display:none}
+}
+</style>
+<noscript><style>.hero>*{animation:none}</style></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rose" viewBox="-20 -20 40 40">
+    <g fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="1">
+      <ellipse cx="0" cy="-10" rx="5.6" ry="9"/>
+      <ellipse cx="0" cy="-10" rx="5.6" ry="9" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-10" rx="5.6" ry="9" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-10" rx="5.6" ry="9" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-10" rx="5.6" ry="9" transform="rotate(288)"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width=".9">
+      <ellipse cx="0" cy="-5.5" rx="3.3" ry="5.5" transform="rotate(36)"/>
+      <ellipse cx="0" cy="-5.5" rx="3.3" ry="5.5" transform="rotate(108)"/>
+      <ellipse cx="0" cy="-5.5" rx="3.3" ry="5.5" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-5.5" rx="3.3" ry="5.5" transform="rotate(252)"/>
+      <ellipse cx="0" cy="-5.5" rx="3.3" ry="5.5" transform="rotate(324)"/>
+      <circle r="2.2"/>
+    </g>
+  </symbol>
+</svg>
+
+<main class="page">
+
+  <section class="hero">
+    <p class="kick">Rasm-e-Mangni</p>
+    <h1><span>Moin</span><em>&amp;</em><span>Saniya</span></h1>
+    <p class="when">Itwaar, 13 December 2026<small>Asr ki namaz ke baad</small></p>
+    <div class="div"><svg class="ico"><use href="#rose"/></svg></div>
+  </section>
+
+  <section class="invite">
+    <div class="fam"><b>Moin Khan</b><span>Javid Khan Anwar Khan Maniyar ke sahebzade</span></div>
+    <p class="amp amp">aur</p>
+    <div class="fam"><b>Saniya Bano</b><span>Shaikh Saleem ki sahebzadi</span></div>
+  </section>
+
+  <section class="facts">
+    <h2>Program ki details</h2>
+    <dl>
+      <div class="row"><dt>Tareekh</dt><dd>Itwaar, 13 December 2026<small>4 Rajab al-Murajjab 1448 Hijri</small></dd></div>
+      <div class="row"><dt>Waqt</dt><dd>Asr ki namaz ke baad</dd></div>
+      <div class="row"><dt>Jagah</dt><dd>Ayesha Nagar Garden</dd></div>
+    </dl>
+  </section>
+
+  <div class="band" aria-label="Countdown">
+    <p>Mangni mein ab bacha hai</p>
+    <div class="cd" id="cd">
+      <div><b id="d">0</b><span>din</span></div>
+      <div><b id="h">0</b><span>ghante</span></div>
+      <div><b id="m">0</b><span>minute</span></div>
+      <div><b id="s">0</b><span>second</span></div>
+    </div>
+    <div id="today">Aaj hai woh khaas din!</div>
+  </div>
+
+  <section class="ur-wrap" lang="ur" dir="rtl" aria-label="Urdu invitation">
+    <h2 class="ur-h2">رسم منگنی</h2>
+    <div class="sheet">
+      <svg class="ico c1"><use href="#rose"/></svg><svg class="ico c2"><use href="#rose"/></svg>
+      <svg class="ico c3"><use href="#rose"/></svg><svg class="ico c4"><use href="#rose"/></svg>
+
+      <p class="u-name">معین خان</p>
+      <p class="u-rel">بن</p>
+      <p class="u-par">جاوید خان انور خان منیار</p>
+      <p class="u-with">ہمراہ</p>
+      <p class="u-name">ثانیہ بانو</p>
+      <p class="u-rel">بنت</p>
+      <p class="u-par">شیخ سلیم</p>
+
+      <p class="u-line">رسم منگنی ان شاء اللہ</p>
+      <p class="u-date">مورخہ 13 دسمبر 2026<br>4 رجب المرجب 1448 ہجری بروز اتوار<br>بعد نماز عصر</p>
+
+      <hr class="u-sep">
+      <p class="u-h">بمقام</p>
+      <p class="u-txt">عائشہ نگر گارڈن</p>
+
+      <hr class="u-sep">
+      <p class="u-h">المدعوین</p>
+      <p class="u-txt">سانور بی مرحوم انور خان</p>
+      <p class="u-h">شرکت کے منتظر</p>
+      <p class="u-txt">انیس خان الاف خان</p>
+      <p class="u-h">چشم براہ</p>
+      <p class="u-txt">سفیان خان جاوید خان<br>ایان خان جاوید خان</p>
+
+      <hr class="u-sep">
+      <p class="u-h">رابطہ نمبر</p>
+      <p class="u-txt"><a href="tel:+919021958286">معین خان : <bdi>9021958286</bdi></a></p>
+
+      <p class="u-close">انور خان منیار فیملی<br>آپ کا دل کی گہرائیوں سے استقبال کرتی ہے۔</p>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2>Raabta karein</h2>
+    <a class="call" href="tel:+919021958286" aria-label="Moin Khan ko call karein"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Moin Khan</span><bdi>9021958286</bdi></a>
+    <button class="btn" id="cal" type="button">Calendar mein save karein</button>
+  </section>
+
+  <footer>
+    <div class="div"><svg class="ico"><use href="#rose"/></svg></div>
+    <div class="sig">Moin &amp; Saniya</div>
+    <p>Pyaar aur duaon ke saath, Anwar Khan Maniyar family</p>
+  </footer>
+</main>
+
+<button id="mus" class="mus" type="button" aria-label="Music chalayein">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg>
+</button>
+
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== Edit these lines ===== */
+const EVENT = new Date(2026, 11, 13);  // 13 December 2026 (month starts at 0). Add time if needed: (2026, 11, 13, 16, 30)
+const MUSIC_URL = "music.mp3";         // apni music file isi folder me rakho, naam music.mp3. File na mile to halki built-in dhun chalegi
+/* ========================== */
+
+const $ = id => document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3200)}
+
+// Countdown
+function tick(){
+  const ms=EVENT-new Date();
+  if(ms<=0){$('cd').style.display='none';$('today').style.display='block';return}
+  $('d').textContent=Math.floor(ms/864e5);
+  $('h').textContent=Math.floor(ms/36e5)%24;
+  $('m').textContent=Math.floor(ms/6e4)%60;
+  const sc=$('s');sc.textContent=String(Math.floor(ms/1e3)%60).padStart(2,'0');sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop');
+}
+tick();setInterval(tick,1000);
+
+// A few rose petals drift down once when the page opens
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let i=0;i<16;i++){
+    const p=document.createElement('i');p.className='petal';
+    p.style.left=(Math.random()*100)+'vw';
+    p.style.setProperty('--dx',(Math.random()*120-60)+'px');
+    p.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    p.style.animationDuration=(7+Math.random()*5)+'s';
+    p.style.animationDelay=(1.2+Math.random()*4)+'s';
+    p.style.transform='scale('+(.7+Math.random()*.7)+')';
+    p.addEventListener('animationend',()=>p.remove());
+    document.body.appendChild(p);
+  }
+}
+
+// Add to calendar (.ics)
+$('cal').addEventListener('click',()=>{
+  const p=n=>String(n).padStart(2,'0'), f=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+  const end=new Date(EVENT);end.setDate(end.getDate()+1);
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Engagement//EN','BEGIN:VEVENT','UID:engagement-moin-saniya@invite',
+    'DTSTAMP:'+f(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+f(EVENT),'DTEND;VALUE=DATE:'+f(end),
+    'SUMMARY:Moin & Saniya ki Mangni','LOCATION:Ayesha Nagar Garden','DESCRIPTION:Asr ki namaz ke baad.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='moin-saniya-engagement.ics';
+  document.body.appendChild(a);a.click();a.remove();toast('Calendar file taiyaar hai');
+});
+// Music: pehle tap par shuru hota hai (browser bina tap ke awaaz nahi chalne deta). Button se band/chalu kar sakte hain.
+(function(){
+  const btn=$('mus'), au=new Audio(MUSIC_URL);
+  au.loop=true;au.volume=.6;au.preload='auto';
+  let on=false, synth=false, ac=null, master=null, timer=null, started=false;
+
+  function startSynth(){
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+      if(!master){
+        master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);
+        const dly=ac.createDelay(1),fb=ac.createGain(),lp=ac.createBiquadFilter();
+        dly.delayTime.value=.42;fb.gain.value=.38;lp.type='lowpass';lp.frequency.value=2600;
+        master.connect(dly);dly.connect(lp);lp.connect(fb);fb.connect(dly);lp.connect(ac.destination);
+      }
+      const beat=.8, chords=[[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]],
+            mel=[[440,523.25,659.25,523.25],[440,523.25,698.46,523.25],[523.25,659.25,784,659.25],[493.88,587.33,784,587.33]];
+      let bar=0;
+      const tone=(f,t,dur,vol,att)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+        o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.1)};
+      const playBar=()=>{const t=ac.currentTime+.05,c=chords[bar%4],m=mel[bar%4];bar++;
+        c.forEach(f=>tone(f,t,beat*4+1.2,.07,1.1));
+        tone(c[0]/2,t,beat*4,.1,.4);
+        m.forEach((f,i)=>{tone(f,t+i*beat,2.4,.12,.02);tone(f*2.005,t+i*beat,.9,.03,.01)})};
+      playBar();timer=setInterval(playBar,beat*4*1000);synth=true;return true
+    }catch(e){return false}
+  }
+  function stopAll(){au.pause();if(timer){clearInterval(timer);timer=null}if(ac&&synth)ac.suspend();on=false;paint()}
+  function paint(){btn.classList.toggle('on',on);btn.setAttribute('aria-label',on?'Music band karein':'Music chalayein')}
+  async function start(){
+    started=true;
+    try{await au.play();on=true;synth=false}
+    catch(e){on=startSynth()}
+    paint()
+  }
+  btn.addEventListener('click',()=>{started=true;on?stopAll():start()});
+  document.addEventListener('pointerdown',e=>{if(!started&&!e.target.closest('#mus'))start()});
+  document.addEventListener('visibilitychange',()=>{
+    if(!on)return;
+    if(document.hidden){au.pause();if(ac&&synth)ac.suspend()}
+    else{if(synth){ac&&ac.resume()}else au.play().catch(()=>{})}
+  });
+})();
+
+// Scroll animations: sections appear one after another as you reach them
+(function(){
+  const els=[...document.querySelectorAll('.lead,.fam,.amp,.facts h2,.row,.band>*,.ur-h2,.sheet>p,.sheet>hr,.contact h2,.call,.btn,footer>*')]
+    .filter(e=>e.id!=='today');
+  const seen=new Map();
+  els.forEach(e=>{
+    const i=seen.get(e.parentNode)||0;seen.set(e.parentNode,i+1);
+    e.style.setProperty('--d',Math.min(i,5)*.09+'s');
+    e.classList.add('rv');
+  });
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(e=>io.observe(e));
+})();
+</script>
+</body>
+</html>
