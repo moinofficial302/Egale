@@ -196,6 +196,16 @@ footer{padding-bottom:92px}
 <noscript><style>.hero>*{animation:none}</style></noscript>
 </head>
 <body>
+<script>
+/* ===== Edit these lines ===== */
+var EVENT = new Date(2026, 11, 13);   // 13 December 2026 (month 0 se shuru hota hai). Time jodna ho: (2026, 11, 13, 16, 30)
+var MUSIC_URL = "";                   // apni mp3 ka naam, jaise "music.mp3" (file isi folder me rakho). Khali chhodo to built-in dhun chalegi
+/* ========================== */
+var $ = function(id){return document.getElementById(id)};
+function toast(t){var e=$('toast');if(!e)return;e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('show')},3200)}
+// Problem dhoondhne ke liye: page ke address ke aakhir me ?debug lagao, JS error neeche likha dikhega
+window.addEventListener('error',function(e){if(location.search.indexOf('debug')>-1){var d=document.createElement('pre');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#000;color:#6f6;font:12px monospace;padding:8px;white-space:pre-wrap';d.textContent='JS error: '+e.message+' (line '+e.lineno+')';document.body.appendChild(d)}});
+</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="rose" viewBox="-20 -20 40 40">
@@ -244,10 +254,10 @@ footer{padding-bottom:92px}
   <div class="band" aria-label="Countdown">
     <p>Mangni mein ab bacha hai</p>
     <div class="cd" id="cd">
-      <div><b id="d">0</b><span>din</span></div>
-      <div><b id="h">0</b><span>ghante</span></div>
-      <div><b id="m">0</b><span>minute</span></div>
-      <div><b id="s">0</b><span>second</span></div>
+      <div><b id="d">–</b><span>din</span></div>
+      <div><b id="h">–</b><span>ghante</span></div>
+      <div><b id="m">–</b><span>minute</span></div>
+      <div><b id="s">–</b><span>second</span></div>
     </div>
     <div id="today">Aaj hai woh khaas din!</div>
   </div>
@@ -309,25 +319,21 @@ footer{padding-bottom:92px}
 <div id="toast" role="status"></div>
 
 <script>
-/* ===== Edit these lines ===== */
-const EVENT = new Date(2026, 11, 13);  // 13 December 2026 (month starts at 0). Add time if needed: (2026, 11, 13, 16, 30)
-const MUSIC_URL = "music.mp3";         // apni music file isi folder me rakho, naam music.mp3. File na mile to halki built-in dhun chalegi
-/* ========================== */
-
-const $ = id => document.getElementById(id);
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3200)}
-
-// Countdown
-function tick(){
-  const ms=EVENT-new Date();
-  if(ms<=0){$('cd').style.display='none';$('today').style.display='block';return}
-  $('d').textContent=Math.floor(ms/864e5);
-  $('h').textContent=Math.floor(ms/36e5)%24;
-  $('m').textContent=Math.floor(ms/6e4)%60;
-  const sc=$('s');sc.textContent=String(Math.floor(ms/1e3)%60).padStart(2,'0');sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop');
-}
-tick();setInterval(tick,1000);
-
+try{(function(){
+  function tick(){
+    var ms=EVENT-new Date(), cd=$('cd');
+    if(ms<=0){cd.style.display='none';$('today').style.display='block';return}
+    $('d').textContent=Math.floor(ms/864e5);
+    $('h').textContent=Math.floor(ms/36e5)%24;
+    $('m').textContent=Math.floor(ms/6e4)%60;
+    var sc=$('s');sc.textContent=String(Math.floor(ms/1e3)%60).padStart(2,'0');
+    sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop');
+  }
+  tick();setInterval(tick,1000);
+})()}catch(e){}
+</script>
+<script>
+try{(function(){
 // A few rose petals drift down once when the page opens
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   for(let i=0;i<16;i++){
@@ -342,7 +348,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.body.appendChild(p);
   }
 }
-
+})()}catch(e){}
+</script>
+<script>
+try{(function(){
 // Add to calendar (.ics)
 $('cal').addEventListener('click',()=>{
   const p=n=>String(n).padStart(2,'0'), f=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
@@ -354,10 +363,74 @@ $('cal').addEventListener('click',()=>{
   a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='moin-saniya-engagement.ics';
   document.body.appendChild(a);a.click();a.remove();toast('Calendar file taiyaar hai');
 });
+})()}catch(e){}
+</script>
+<script>
 // Music: pehle tap par shuru hota hai (browser bina tap ke awaaz nahi chalne deta). Button se band/chalu kar sakte hain.
-(function(){
-  const btn=$('mus'), au=new Audio(MUSIC_URL);
-  au.loop=true;au.volume=.6;au.preload='auto';
-  let on=false, synth=false, ac=null, master=null, timer=null, started=false;
+try{(function(){
+  var btn=$('mus'); if(!btn)return;
+  var au=null,on=false,synth=false,ac=null,master=null,timer=null,started=false;
+  if(MUSIC_URL){au=new Audio(MUSIC_URL);au.loop=true;au.volume=.8}
 
-  function
+  function paint(){btn.classList.toggle('on',on);btn.setAttribute('aria-label',on?'Music band karein':'Music chalayein')}
+
+  function startSynth(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return false;
+      ac=ac||new AC(); if(ac.resume)ac.resume();
+      if(!master){
+        master=ac.createGain();master.gain.value=.9;
+        var comp=ac.createDynamicsCompressor(),dly=ac.createDelay(1),fb=ac.createGain(),lp=ac.createBiquadFilter();
+        dly.delayTime.value=.42;fb.gain.value=.38;lp.type='lowpass';lp.frequency.value=2600;
+        master.connect(comp);comp.connect(ac.destination);
+        master.connect(dly);dly.connect(lp);lp.connect(fb);fb.connect(dly);lp.connect(comp);
+      }
+      var beat=.8, chords=[[220,261.63,329.63],[174.61,220,261.63],[261.63,329.63,392],[196,246.94,293.66]],
+          mel=[[440,523.25,659.25,523.25],[440,523.25,698.46,523.25],[523.25,659.25,784,659.25],[493.88,587.33,784,587.33]], bar=0;
+      function tone(f,t,dur,vol,att){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+        o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.1)}
+      function playBar(){var t=ac.currentTime+.05,c=chords[bar%4],m=mel[bar%4];bar++;
+        c.forEach(function(f){tone(f,t,beat*4+1.2,.1,1.1)});
+        tone(c[0]/2,t,beat*4,.16,.4);
+        m.forEach(function(f,i){tone(f,t+i*beat,2.4,.2,.02);tone(f*2.005,t+i*beat,.9,.05,.01)})}
+      playBar();timer=setInterval(playBar,beat*4*1000);synth=true;return true
+    }catch(e){return false}
+  }
+  function fallback(){au=null;on=startSynth();paint();if(!on)toast('Is phone me music nahi chal paya')}
+  function stopAll(){if(au)au.pause();if(timer){clearInterval(timer);timer=null}if(ac&&synth&&ac.suspend)ac.suspend();on=false;paint()}
+  function start(){
+    started=true;
+    if(au){var pr=au.play();
+      if(pr&&pr.then)pr.then(function(){on=true;synth=false;paint()},fallback);else{on=true;paint()}
+    }else fallback();
+  }
+  btn.addEventListener('click',function(){started=true;if(on)stopAll();else start()});
+  document.addEventListener('pointerdown',function(e){if(!started&&!(e.target.closest&&e.target.closest('#mus')))start()});
+  document.addEventListener('visibilitychange',function(){
+    if(!on)return;
+    if(document.hidden){if(au)au.pause();if(ac&&synth&&ac.suspend)ac.suspend()}
+    else{if(synth){if(ac&&ac.resume)ac.resume()}else if(au)au.play().catch(function(){})}
+  });
+})()}catch(e){}
+</script>
+<script>
+try{(function(){
+// Scroll animations: sections appear one after another as you reach them
+(function(){
+  const els=[...document.querySelectorAll('.lead,.fam,.amp,.facts h2,.row,.band>*,.ur-h2,.sheet>p,.sheet>hr,.contact h2,.call,.btn,footer>*')]
+    .filter(e=>e.id!=='today');
+  const seen=new Map();
+  els.forEach(e=>{
+    const i=seen.get(e.parentNode)||0;seen.set(e.parentNode,i+1);
+    e.style.setProperty('--d',Math.min(i,5)*.09+'s');
+    e.classList.add('rv');
+  });
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(e=>io.observe(e));
+})();
+})()}catch(e){}
+</script>
+</body>
+</html>
